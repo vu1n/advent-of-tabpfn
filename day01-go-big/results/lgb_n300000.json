@@ -1,0 +1,22 @@
+{
+ "tag": "lgb_n300000",
+ "train_rows": 300000,
+ "eval_rows": 50000,
+ "best_iter": 166,
+ "auc": 0.8223896861779394,
+ "acc": 0.74054,
+ "fit_s": 7.047306060791016,
+ "predict_s": 0.19171929359436035,
+ "hardware": "4 vCPU, 15 GB RAM",
+ "params": {
+  "objective": "binary",
+  "learning_rate": 0.1,
+  "num_leaves": 255,
+  "min_data_in_leaf": 100,
+  "feature_fraction": 0.8,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "verbose": -1,
+  "num_threads": 4
+ }
+}

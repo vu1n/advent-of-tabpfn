@@ -1,0 +1,4 @@
+data/
+preds/
+__pycache__/
+*.npy

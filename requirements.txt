@@ -1,0 +1,6 @@
+tabpfn-client
+lightgbm
+scikit-learn
+numpy
+pandas
+matplotlib
