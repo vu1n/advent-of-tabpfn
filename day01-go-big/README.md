@@ -10,6 +10,8 @@ reaches 0.855, which is what TabPFN-4 already gets from 1M.
 
 ![AUC and wall time vs training rows](scale_curve.png)
 
+**Video:** [video/go_big.mp4](video/go_big.mp4), 60 seconds, silent and captioned. It is generated from `results/` by `code/make_video.py`.
+
 ## Setup
 
 - **Data:** [HIGGS](https://archive.ics.uci.edu/dataset/280/higgs) (UCI, 11M rows, 28 physics
