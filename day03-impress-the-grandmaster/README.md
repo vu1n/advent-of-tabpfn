@@ -3,9 +3,16 @@
 Kaggle Playground Series S6E12: employee attrition, scored by ROC AUC. We used our own TabPFN
 pipeline, not Autofit. The full experiment log, including the dead ends, is in [LOG.md](LOG.md).
 
+Kaggle user: **vuln**. Competition: [playground-series-s6e12](https://www.kaggle.com/competitions/playground-series-s6e12).
+
+![Public leaderboard by submission](leaderboard.png)
+
+**Video:** [video/s6e12.mp4](video/s6e12.mp4), 45 seconds, silent and captioned (`code/make_figures.py`).
+
 ## Result
 
-Best public leaderboard score: **0.83857** (about 230th of 850 on 2026-12-06). It comes from a
+Best public leaderboard score: **0.83857**, rank 269 of 977 on 2026-12-07 (top 28%; #1 is 0.83945,
+median 0.83757). It comes from a
 nested logistic stack of LightGBM and XGBoost with per-value target encoding, a raw LightGBM, a
 generative field-token transformer and RealMLP.
 
@@ -15,6 +22,20 @@ generative field-token transformer and RealMLP.
 | Rank blend TabPFN-4 + LGB + XGB + CatBoost | 0.83766 |
 | Rank blend TabPFN-4 0.55 + LGB per-value TE 0.35 + Cat 0.10 | 0.83795 |
 | Nested stack: LGB-TE, XGB-TE, LGB raw, gentf2, RealMLP (CV 0.83734) | **0.83857** |
+
+## What we told the pipeline about the data, and what changed
+
+1. **Each distinct value has its own target rate.** The public notebooks and our own checks show
+   that the generator gives every distinct value its own attrition rate. For example, burnout
+   4.9 and 5.0 give 0.237 and 0.333. So we treated every value of every column as a category
+   and added out-of-fold per-value target encoding.
+   *Changed:* LightGBM CV 0.83534 -> 0.83605, and the blend's public LB 0.83766 -> 0.83795.
+2. **The original 5,000-row dataset is available.** Kaggle says S6E12 was generated from it.
+   *Changed:* almost nothing (+0.0001). At 700k synthetic rows it isn't a lever.
+3. **The stack needs members that see the data differently.** The GBMs agree with each other, so
+   we added a generative field-token transformer (class-conditional likelihood over value
+   tokens) and RealMLP on value tokens.
+   *Changed:* nested stack CV 0.83645 -> 0.83734, public LB 0.83857.
 
 ## What we learned about TabPFN-4 here
 

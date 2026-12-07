@@ -6,7 +6,7 @@ directory per door.
 | Door | Challenge | Status | Headline |
 |---|---|---|---|
 | [Dec 1](day01-go-big/) | Go Big with TabPFN-4 | submitted | HIGGS: AUC climbs from 0.841 at 100k rows to 0.871 at 10M, still rising |
-| [Dec 3](day03-impress-the-grandmaster/) | Impress the Grandmaster | write-up | Kaggle S6E12 stack, public LB 0.83857 |
+| [Dec 3](day03-impress-the-grandmaster/) | Impress the Grandmaster | submitted | Kaggle S6E12 stack, public LB 0.83857 |
 | Dec 8 | TabPFN-4 Thinking | not started | |
 | Dec 10 | Best Predictive Agent | not started | |
 | Dec 15 | TabPFN-Rel Challenge | not started | |
