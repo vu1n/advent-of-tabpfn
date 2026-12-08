@@ -1,0 +1,167 @@
+[
+ {
+  "dataset": "bike_hourly",
+  "mode": "micro-notime",
+  "metric": "RMSE",
+  "score": 60.35127720031467,
+  "err_cut": -0.18331751199935908,
+  "server_fit_s": 159.859,
+  "queue_s": 1.959,
+  "wall_s": 205.48479080200195,
+  "credits": 144321
+ },
+ {
+  "dataset": "bike_hourly",
+  "mode": "micro",
+  "metric": "RMSE",
+  "score": 59.41613661943827,
+  "err_cut": 1.36901891033252,
+  "server_fit_s": 165.63,
+  "queue_s": 13.717,
+  "wall_s": 201.57914972305298,
+  "credits": 149076
+ },
+ {
+  "dataset": "bike_hourly",
+  "mode": "mini",
+  "metric": "RMSE",
+  "score": 59.4161366190142,
+  "err_cut": 1.3690189110364681,
+  "server_fit_s": 171.131,
+  "queue_s": 3.104,
+  "wall_s": 202.60981512069702,
+  "credits": 153609
+ },
+ {
+  "dataset": "bike_hourly",
+  "mode": "off",
+  "metric": "RMSE",
+  "score": 60.240845181720154,
+  "err_cut": 0.0,
+  "server_fit_s": 0.0,
+  "queue_s": 0.774,
+  "wall_s": 4.669248104095459,
+  "credits": 12000
+ },
+ {
+  "dataset": "credit_g",
+  "mode": "micro",
+  "metric": "ROC AUC",
+  "score": 0.8175661375661376,
+  "err_cut": 2.017618641659613,
+  "server_fit_s": 22.541,
+  "queue_s": 1936.527,
+  "wall_s": 1972.3668081760406,
+  "credits": 29467
+ },
+ {
+  "dataset": "credit_g",
+  "mode": "mini",
+  "metric": "ROC AUC",
+  "score": 0.818042328042328,
+  "err_cut": 2.273373117362898,
+  "server_fit_s": 22.541,
+  "queue_s": 454.245,
+  "wall_s": 496.28834557533264,
+  "credits": 29467
+ },
+ {
+  "dataset": "credit_g",
+  "mode": "off",
+  "metric": "ROC AUC",
+  "score": 0.8138095238095238,
+  "err_cut": 0.0,
+  "server_fit_s": 0.0,
+  "queue_s": 0.196,
+  "wall_s": 2.924227714538574,
+  "credits": 12000
+ },
+ {
+  "dataset": "higgs100k",
+  "mode": "micro",
+  "metric": "ROC AUC",
+  "score": 0.8431177553402042,
+  "err_cut": 0.7196012712138766,
+  "server_fit_s": 306.547,
+  "queue_s": 3189.843,
+  "wall_s": 3536.2201397418976,
+  "credits": 361798
+ },
+ {
+  "dataset": "higgs100k",
+  "mode": "mini",
+  "metric": "ROC AUC",
+  "score": 0.8431681738733947,
+  "err_cut": 0.7515078269196174,
+  "server_fit_s": 908.225,
+  "queue_s": 269.599,
+  "wall_s": 1370.549681186676,
+  "credits": 857580
+ },
+ {
+  "dataset": "higgs100k",
+  "mode": "off",
+  "metric": "ROC AUC",
+  "score": 0.8419806460604915,
+  "err_cut": 0.0,
+  "server_fit_s": 0.0,
+  "queue_s": 1.216,
+  "wall_s": 21.46985363960266,
+  "credits": 54601
+ },
+ {
+  "dataset": "house_sales",
+  "mode": "micro",
+  "metric": "RMSE",
+  "score": 0.14128281401533363,
+  "err_cut": 0.02094131221124229,
+  "server_fit_s": 219.969,
+  "queue_s": 3053.668,
+  "wall_s": 3316.151609659195,
+  "credits": 195084
+ },
+ {
+  "dataset": "house_sales",
+  "mode": "mini",
+  "metric": "RMSE",
+  "score": 0.14128248672117785,
+  "err_cut": 0.021172922558454488,
+  "server_fit_s": 211.859,
+  "queue_s": 305.116,
+  "wall_s": 536.4726595878601,
+  "credits": 188402
+ },
+ {
+  "dataset": "house_sales",
+  "mode": "off",
+  "metric": "RMSE",
+  "score": 0.1413124066876113,
+  "err_cut": 0.0,
+  "server_fit_s": 0.0,
+  "queue_s": 0.233,
+  "wall_s": 3.7812180519104004,
+  "credits": 12000
+ },
+ {
+  "dataset": "higgs100k",
+  "mode": "off, 300k rows",
+  "metric": "ROC AUC",
+  "score": 0.8477208154781868,
+  "err_cut": 3.6325736529037367,
+  "server_fit_s": 0.0,
+  "queue_s": 0.0,
+  "wall_s": 13.960538387298584,
+  "credits": 64064
+ },
+ {
+  "dataset": "higgs100k",
+  "mode": "off, 1M rows",
+  "metric": "ROC AUC",
+  "score": 0.8547367315039632,
+  "err_cut": 8.072482974683526,
+  "server_fit_s": 0.0,
+  "queue_s": 0.0,
+  "wall_s": 22.645745038986206,
+  "credits": 546690
+ }
+]

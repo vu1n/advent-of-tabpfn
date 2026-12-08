@@ -1,0 +1,28 @@
+{
+ "dataset": "bike_hourly",
+ "mode": "off",
+ "task": "reg",
+ "train_rows": 13903,
+ "test_rows": 3476,
+ "n_features": 13,
+ "rmse": 60.240845181720154,
+ "r2": 0.9253508726012798,
+ "fit_s": 2.817356824874878,
+ "predict_s": 1.851891279220581,
+ "quote_fit_or_predict": 12000,
+ "credits_charged": 12000,
+ "server_timings": {
+  "fit": {
+   "elapsed_s": 1.055,
+   "queue_wait_s": 0.774,
+   "train_set_transform_s": 0.282,
+   "fit_s": 0.0
+  },
+  "predict": {
+   "test_set_transform_queue_wait_s": 0.655,
+   "test_set_transform_s": 0.058,
+   "predict_queue_wait_s": 0.0,
+   "predict_s": 0.727
+  }
+ }
+}

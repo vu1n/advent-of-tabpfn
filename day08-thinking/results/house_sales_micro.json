@@ -1,0 +1,28 @@
+{
+ "dataset": "house_sales",
+ "mode": "micro",
+ "task": "reg",
+ "train_rows": 17290,
+ "test_rows": 4323,
+ "n_features": 21,
+ "rmse": 0.14128281401533363,
+ "r2": 0.9253984296626934,
+ "fit_s": 3295.676423072815,
+ "predict_s": 20.475186586380005,
+ "quote_fit_or_predict": 247200,
+ "credits_charged": 467837,
+ "server_timings": {
+  "fit": {
+   "elapsed_s": 3273.894,
+   "queue_wait_s": 3053.668,
+   "train_set_transform_s": 0.257,
+   "fit_s": 219.969
+  },
+  "predict": {
+   "test_set_transform_queue_wait_s": 4.885,
+   "test_set_transform_s": 0.076,
+   "predict_queue_wait_s": 0.0,
+   "predict_s": 14.874
+  }
+ }
+}

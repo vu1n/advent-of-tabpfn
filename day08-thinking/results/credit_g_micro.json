@@ -1,0 +1,29 @@
+{
+ "dataset": "credit_g",
+ "mode": "micro",
+ "task": "clf",
+ "train_rows": 700,
+ "test_rows": 300,
+ "n_features": 20,
+ "roc_auc": 0.8175661375661376,
+ "accuracy": 0.7533333333333333,
+ "log_loss": 0.4684231803230165,
+ "fit_s": 1968.7738449573517,
+ "predict_s": 3.592963218688965,
+ "quote_fit_or_predict": 247200,
+ "credits_charged": 522597,
+ "server_timings": {
+  "fit": {
+   "elapsed_s": 1959.42,
+   "queue_wait_s": 1936.527,
+   "train_set_transform_s": 0.352,
+   "fit_s": 22.541
+  },
+  "predict": {
+   "test_set_transform_queue_wait_s": 0.421,
+   "test_set_transform_s": 0.106,
+   "predict_queue_wait_s": 0.0,
+   "predict_s": 2.803
+  }
+ }
+}

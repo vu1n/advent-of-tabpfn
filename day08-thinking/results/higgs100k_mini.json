@@ -1,0 +1,29 @@
+{
+ "dataset": "higgs100k",
+ "mode": "mini",
+ "task": "clf",
+ "train_rows": 100000,
+ "test_rows": 50000,
+ "n_features": 28,
+ "roc_auc": 0.8431681738733947,
+ "accuracy": 0.75762,
+ "log_loss": 0.4853423471780737,
+ "fit_s": 1186.0312337875366,
+ "predict_s": 184.5184473991394,
+ "quote_fit_or_predict": 741600,
+ "credits_charged": 1065796,
+ "server_timings": {
+  "fit": {
+   "elapsed_s": 1178.187,
+   "queue_wait_s": 269.599,
+   "train_set_transform_s": 0.364,
+   "fit_s": 908.225
+  },
+  "predict": {
+   "test_set_transform_queue_wait_s": 0.275,
+   "test_set_transform_s": 0.09,
+   "predict_queue_wait_s": 0.0,
+   "predict_s": 181.919
+  }
+ }
+}
