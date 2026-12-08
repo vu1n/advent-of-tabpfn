@@ -83,7 +83,8 @@ The quote for a Thinking fit depends only on the effort level, not on the data s
 247,200, mini 741,600 and low 1,483,200 credits. The quote is a **reservation**. Our account was
 charged the full quote when each fit was submitted, and the unused part came back when the fit
 finished early. Over the day, "fit seconds x 824 credits/s (the micro quote / 300 s) + the
-quoted predict" matched the account's usage within 2%. The credits column uses that estimate.
+quoted predict" matched the account's usage within 2%. The credits column uses that estimate. (`credits_charged` in
+`results/*.json` is the account's usage change over each run, so it overlaps for runs that were in flight together.)
 So a Thinking fit on small data is cheap (credit-g: 23 s, about 19k credits for the fit). The
 cost is time: in the queue and the fit budget.
 
