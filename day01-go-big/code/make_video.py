@@ -4,8 +4,9 @@ import os, json, glob, subprocess, tempfile, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = [json.load(open(f)) for f in glob.glob(f"{OUT}/results/*.json")]
-def series(pfx): return sorted([(r["train_rows"], r["auc"], r["fit_s"] + r["predict_s"]) for r in R if r["tag"].startswith(pfx)])
+def series(pfx): return sorted([(r["train_rows"], r["auc"], r["fit_s"] + r["predict_s"]) for r in R if r["tag"].startswith(pfx) and r.get("n_estimators", 1) == 1])
 T4, T35, LG = series("tabpfn_v4_"), series("tabpfn_v3.5_"), series("lgb_")
+E4 = {r["train_rows"]: r for r in R if r["tag"].startswith("tabpfn_v4_") and r.get("n_estimators") == 4}
 C4, C35, CL, INK, SUB = "#257de0", "#f47230", "#00b894", "#1a1a1a", "#666666"
 W, H, DPI = 12.8, 7.2, 100
 def fmt(n): return f"{n/1e6:g}M" if n >= 1e6 else f"{n/1e3:g}k"
@@ -60,6 +61,10 @@ scenes = [
     (curve(5, show35=True, showlgb=True, caption=f"LightGBM on all 10M rows ({l4[10_000_000]:.3f}) matches TabPFN-4 at 1M."), 6),
     (curve(5, show35=True, showlgb=True, metric="time",
            caption=f"Time: 10M rows took {tm4[10_000_000]/60:.1f} min. At 1M, 4 was ~{tm35[1_000_000]/tm4[1_000_000]:.0f}x faster than 3.5."), 7),
+    (text_slide("With the API default of 4 estimators", [f"10M rows: AUC {E4[10_000_000]['auc']:.3f} (1 estimator: {t4[10_000_000]:.3f})",
+        f"1M rows: AUC {E4[1_000_000]['auc']:.3f} (1 estimator: {t4[1_000_000]:.3f})",
+        f"10M rows took {(E4[10_000_000]['fit_s'] + E4[10_000_000]['predict_s'])/60:.0f} min and {E4[10_000_000]['quote']/1e6:.2f}M credits.",
+        "More estimators add a little; more rows add a lot more."]), 7),
     (text_slide("What the extra rows buy", [f"+{t4[10_000_000]-t4[100_000]:.3f} AUC from 100k to 10M rows, +{t4[10_000_000]-t4[3_000_000]:.3f} from 3M",
         "Paired bootstrap 95% interval for 3M to 10M: +0.0095 to +0.0117",
         "Above 1M rows the credit quote was flat (547k credits)",

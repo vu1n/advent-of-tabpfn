@@ -5,12 +5,12 @@ and runtime change as TabPFN-4 sees more of a dataset, from 100k rows up to its 
 
 **Answer on HIGGS: it keeps improving all the way to 10M.** Each extra row of context bought
 accuracy, with no sign of a plateau. With 10M rows TabPFN-4 reaches **ROC AUC 0.871** in 7.8
-minutes, with no tuning, no features and one estimator. LightGBM trained on the same 10M rows
+minutes, with no tuning, no features and one estimator (0.874 with the API default of 4 estimators). LightGBM trained on the same 10M rows
 reaches 0.855, which is what TabPFN-4 already gets from 1M.
 
 ![AUC and wall time vs training rows](scale_curve.png)
 
-**Video:** [video/go_big.mp4](video/go_big.mp4), 60 seconds, silent and captioned. It is generated from `results/` by `code/make_video.py`.
+**Video:** [video/go_big.mp4](video/go_big.mp4), 70 seconds, silent and captioned. It is generated from `results/` by `code/make_video.py`.
 
 ## Setup
 
@@ -38,6 +38,8 @@ reaches 0.855, which is what TabPFN-4 already gets from 1M.
 | TabPFN-4 | 1M | 0.8547 | 0.7696 | 23 s | 546,690 |
 | TabPFN-4 | 3M | 0.8603 | 0.7740 | 71 s | 546,690 |
 | TabPFN-4 | **10M** | **0.8710** | **0.7836** | 467 s | 546,690 |
+| TabPFN-4, 4 estimators (API default) | 1M | 0.8562 | 0.7696 | 59 s | 2,186,759 |
+| TabPFN-4, 4 estimators (API default) | **10M** | **0.8742** | **0.7860** | 1,709 s | 2,186,759 |
 | TabPFN-3.5 | 100k | 0.8333 | 0.7499 | 10 s | 10,000 |
 | TabPFN-3.5 | 1M | 0.8493 | 0.7632 | 219 s | 273,345 |
 | LightGBM | 100k | 0.8106 | 0.7294 | 4 s | local |
@@ -76,7 +78,9 @@ Paired bootstrap on the 50k eval rows (200 resamples), TabPFN-4 at 10M minus Tab
   converged. A tuned GBM, or more rounds at a lower learning rate, would close some of the gap.
   The deep nets in Baldi et al. (2014) report about 0.885 AUC on HIGGS, so TabPFN-4 at 0.871
   is strong for zero tuning but is not the state of the art.
-- `n_estimators=1` to save credits. The default of 4 quotes about 2.19M credits at 10M rows.
+- The curve uses `n_estimators=1` to save credits. The API default of 4 (run on 2026-12-09 at 1M and
+  10M rows) adds +0.0015 and +0.0032 AUC, for 4x the credits and 3.7x the time at 10M rows (28 minutes).
+  A few more estimators help a little; 10x more rows helps far more.
 - Wall times compare a hosted GPU service with a 4-vCPU container. They are not like-for-like
   hardware, but they are what each option costs a user in time.
 

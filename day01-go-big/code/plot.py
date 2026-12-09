@@ -3,8 +3,9 @@ import json, glob, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot a
 import os
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the day directory
 R = [json.load(open(f)) for f in glob.glob(f"{OUT}/results/*.json")]
-S = {"TabPFN-4": ("#257de0", "o", lambda r: r["tag"].startswith("tabpfn_v4_") and r["n_estimators"] == 1),
+S = {"TabPFN-4, 1 estimator": ("#257de0", "o", lambda r: r["tag"].startswith("tabpfn_v4_") and r["n_estimators"] == 1),
      "TabPFN-3.5": ("#f47230", "s", lambda r: r["tag"].startswith("tabpfn_v3.5_") and r["n_estimators"] == 1),
+     "TabPFN-4, 4 estimators": ("#257de0", "D", lambda r: r["tag"].startswith("tabpfn_v4_") and r["n_estimators"] == 4),
      "LightGBM": ("#00b894", "^", lambda r: r["tag"].startswith("lgb_"))}
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), dpi=200)
 for ax, key, ylab in [(axes[0], "auc", "ROC AUC on 50k held-out rows"), (axes[1], "wall", "Wall time, fit + predict (s)")]:
@@ -13,10 +14,10 @@ for ax, key, ylab in [(axes[0], "auc", "ROC AUC on 50k held-out rows"), (axes[1]
         if not rs: continue
         x = [r["train_rows"] for r in rs]
         y = [r["auc"] if key == "auc" else r["fit_s"] + r["predict_s"] for r in rs]
-        ax.plot(x, y, color=c, lw=2, marker=m, ms=8, mec="white", mew=2, label=name)
-        ax.annotate(name, (x[-1], y[-1]), xytext=(8, 0), textcoords="offset points", va="center", fontsize=9, color="#333")
+        ax.plot(x, y, color=c, lw=2, ls="--" if "4 estimators" in name else "-", marker=m, ms=8, mec="white", mew=2, label=name)
+        ax.annotate(name, (x[-1], y[-1]), xytext=(8, 10 if "4 est" in name else 0), textcoords="offset points", va="center", fontsize=9, color="#333")
         if key == "auc":
-            ax.annotate(f"{y[-1]:.3f}", (x[-1], y[-1]), xytext=(8, -12), textcoords="offset points", va="center", fontsize=8, color="#666")
+            ax.annotate(f"{y[-1]:.3f}", (x[-1], y[-1]), xytext=(8, -2 if "4 est" in name else -12), textcoords="offset points", va="center", fontsize=8, color="#666")
     ax.set_xscale("log"); ax.set_xlabel("Training rows (first N of HIGGS)")
     ax.set_ylabel(ylab); ax.grid(color="#e6e6e6", lw=0.8); ax.set_axisbelow(True)
     if key == "wall": ax.set_yscale("log")

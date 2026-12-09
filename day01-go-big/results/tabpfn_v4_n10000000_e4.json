@@ -1,0 +1,28 @@
+{
+ "tag": "tabpfn_v4_n10000000_e4",
+ "model": "v4",
+ "n_estimators": 4,
+ "train_rows": 10000000,
+ "eval_rows": 50000,
+ "quote": 2186759,
+ "auc": 0.8742040653805923,
+ "acc": 0.786,
+ "fit_s": 18.631478548049927,
+ "predict_s": 1689.9924402236938,
+ "usage_before": "Currently, you have used 14235882 of the allowed limit of 100000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC.",
+ "usage_after": "Currently, you have used 16422641 of the allowed limit of 100000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC.",
+ "server_timings": {
+  "fit": {
+   "elapsed_s": 9.769,
+   "queue_wait_s": 0.353,
+   "train_set_transform_s": 9.416,
+   "fit_s": 0.0
+  },
+  "predict": {
+   "test_set_transform_queue_wait_s": 0.296,
+   "test_set_transform_s": 0.093,
+   "predict_queue_wait_s": 0.0,
+   "predict_s": 1683.192
+  }
+ }
+}
