@@ -1,0 +1,116 @@
+{
+ "question": "How many bikes should we expect to rent at 8am on a rainy Monday in December 2012, about 5 degrees C, humidity 90%, light wind, a working day?",
+ "data": "bikes.csv",
+ "model": "anthropic/claude-sonnet-5.5",
+ "route": {
+  "kind": "prediction",
+  "reason": "The question asks for an expected rental count for a hypothetical hour that the table doesn't record, so it needs an estimate.",
+  "target_column": "rentals"
+ },
+ "steps": [
+  {
+   "tool": "route",
+   "args": {
+    "kind": "prediction",
+    "reason": "The question asks for an expected rental count for a hypothetical hour that the table doesn't record, so it needs an estimate.",
+    "target_column": "rentals"
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "tool": "predict",
+   "args": {
+    "target": "rentals",
+    "new_rows": [
+     {
+      "season": "winter",
+      "year": 2012,
+      "month": 12,
+      "hour": 8,
+      "holiday": false,
+      "weekday": 1,
+      "workingday": true,
+      "weather": "rain",
+      "temp": 5,
+      "feel_temp": 3,
+      "humidity": 0.9,
+      "windspeed": 8
+     }
+    ]
+   },
+   "result": {
+    "task": "regression",
+    "target": "rentals",
+    "rows_predicted": 1,
+    "training_rows": 17379,
+    "features": 12,
+    "checks": [
+     "regression: rentals has 869 distinct values in 17,379 training rows"
+    ],
+    "holdout_check": {
+     "rows": 1000,
+     "mae": 17.87,
+     "rmse": 29.627,
+     "baseline": {
+      "mae_of_always_mean": 142.141
+     }
+    },
+    "feature_importance": [
+     {
+      "feature": "hour",
+      "score_drop_when_shuffled": 137.27
+     },
+     {
+      "feature": "workingday",
+      "score_drop_when_shuffled": 32.021
+     },
+     {
+      "feature": "year",
+      "score_drop_when_shuffled": 30.476
+     },
+     {
+      "feature": "temp",
+      "score_drop_when_shuffled": 16.85
+     },
+     {
+      "feature": "weekday",
+      "score_drop_when_shuffled": 14.177
+     },
+     {
+      "feature": "month",
+      "score_drop_when_shuffled": 12.16
+     },
+     {
+      "feature": "humidity",
+      "score_drop_when_shuffled": 9.786
+     },
+     {
+      "feature": "season",
+      "score_drop_when_shuffled": 7.583
+     }
+    ],
+    "summary": {
+     "sum_of_medians": 376.56,
+     "mean_median": 376.56
+    },
+    "top_10_by_pred_median": [
+     {
+      "pred_median": 376.56,
+      "pred_p10": 91.65,
+      "pred_p90": 545.71,
+      "hour": 8,
+      "workingday": true,
+      "year": 2012
+     }
+    ],
+    "all_predictions_file": "predictions/rentals_20261209-230921.csv",
+    "tabpfn_credits_quoted": 24000,
+    "seconds": 8.9
+   }
+  }
+ ],
+ "answer": "**Expected rentals: about 377 bikes** for that hour. The 10\u201390% range is 92 to 546, so the estimate is quite uncertain.\n\nI filled in the inputs you didn't give: winter season, a feels-like temperature of 3\u00b0C and wind speed of 8. The model trained on all 17,379 hourly rows.\n\nOn 1,000 held-out rows, its average error was about 18 bikes. Always guessing the overall average would have been off by about 142. That check is strong in general. This particular case is less certain, because rainy winter rush hours are rare in the data and the range is wide.\n\nThe features that mattered most were:\n- hour of day (8am is rush hour)\n- working day\n- year (2012 had more rentals than 2011)\n\nRoute: prediction \u2014 the question asks about a hypothetical hour that the table doesn't record, so it needs an estimate.",
+ "seconds": 16.2
+}

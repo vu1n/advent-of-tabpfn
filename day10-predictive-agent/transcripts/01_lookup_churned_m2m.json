@@ -1,0 +1,40 @@
+{
+ "question": "How many customers on month-to-month contracts have churned?",
+ "data": "telco.csv",
+ "model": "anthropic/claude-sonnet-5.5",
+ "route": {
+  "kind": "lookup",
+  "reason": "The churn status of past customers is recorded in the rows, so we can simply count them."
+ },
+ "steps": [
+  {
+   "tool": "route",
+   "args": {
+    "kind": "lookup",
+    "reason": "The churn status of past customers is recorded in the rows, so we can simply count them."
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "tool": "sql",
+   "args": {
+    "query": "SELECT COUNT(*) FILTER (WHERE Churn='Yes') AS churned, COUNT(*) FILTER (WHERE Churn='No') AS stayed, COUNT(*) FILTER (WHERE Churn IS NULL) AS unknown FROM data WHERE Contract='Month-to-month'"
+   },
+   "result": {
+    "rows": 1,
+    "result": [
+     {
+      "churned": 1529,
+      "stayed": 2059,
+      "unknown": 287
+     }
+    ],
+    "truncated": false
+   }
+  }
+ ],
+ "answer": "**1,529 customers on month-to-month contracts have churned.**\n\nAnother 2,059 on that contract stayed. A further 287 have a blank churn value, so they aren't in either count. Among the 3,588 month-to-month customers with a known outcome, about 43% have churned (1,529 of 3,588).\n\nRoute: lookup \u2014 Churn status for past customers is recorded in the rows, so a count answers it.",
+ "seconds": 4.8
+}

@@ -1,0 +1,56 @@
+{
+ "question": "Are our fiber optic customers leaving?",
+ "data": "telco.csv",
+ "model": "anthropic/claude-sonnet-5.5",
+ "route": {
+  "kind": "ambiguous",
+  "reason": "\"Are leaving\" could mean how many fiber customers have already left (recorded in the data) or which current ones are likely to leave (an estimate); I'll answer the recorded churn first."
+ },
+ "steps": [
+  {
+   "tool": "route",
+   "args": {
+    "kind": "ambiguous",
+    "reason": "\"Are leaving\" could mean how many fiber customers have already left (recorded in the data) or which current ones are likely to leave (an estimate); I'll answer the recorded churn first."
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "tool": "sql",
+   "args": {
+    "query": "SELECT InternetService, COUNT(*) AS n, SUM(CASE WHEN Churn='Yes' THEN 1 ELSE 0 END) AS churned, SUM(CASE WHEN Churn IS NULL THEN 1 ELSE 0 END) AS unknown, ROUND(100.0*SUM(CASE WHEN Churn='Yes' THEN 1 ELSE 0 END)/NULLIF(COUNT(Churn),0),1) AS churn_pct FROM data GROUP BY InternetService ORDER BY churn_pct DESC"
+   },
+   "result": {
+    "rows": 3,
+    "result": [
+     {
+      "InternetService": "Fiber optic",
+      "n": 3096,
+      "churned": 1196.0,
+      "unknown": 248.0,
+      "churn_pct": 42.0
+     },
+     {
+      "InternetService": "DSL",
+      "n": 2421,
+      "churned": 424.0,
+      "unknown": 184.0,
+      "churn_pct": 19.0
+     },
+     {
+      "InternetService": "No",
+      "n": 1526,
+      "churned": 103.0,
+      "unknown": 110.0,
+      "churn_pct": 7.3
+     }
+    ],
+    "truncated": false
+   }
+  }
+ ],
+ "answer": "Yes. Fiber optic customers are leaving at a much higher rate than any other group.\n\n- Of the 2,848 fiber customers with a known outcome, 1,196 have churned. That is **42.0%**.\n- DSL customers churn at 19.0%.\n- Customers with no internet service churn at 7.3%.\n- Another 248 fiber customers have no recorded outcome. I left them out of the rate.\n\nI read your question as asking about customers who have already left, which the data records. You could also mean which current fiber customers are likely to leave. I can run a prediction for those 248 if you'd like.\n\nRoute: ambiguous \u2014 \"Are leaving\" could mean past churn (recorded in the data) or future churn (an estimate), so I answered the recorded churn rate.",
+ "seconds": 6.1
+}

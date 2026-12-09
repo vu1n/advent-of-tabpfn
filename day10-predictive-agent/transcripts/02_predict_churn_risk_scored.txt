@@ -1,0 +1,4 @@
+542 current customers, 146 actually left (base rate 26.9%); ROC AUC 0.862
+top 10 by predicted risk: 10 actually left
+top 50 by predicted risk: 40 actually left
+top 100 by predicted risk: 70 actually left

@@ -1,0 +1,197 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "results": [
+  {
+   "table": "telco",
+   "question": "How many customers do we have?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The number of customers is just a count of rows already recorded in the table.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "What is the average monthly charge for fiber optic customers?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The monthly charges are recorded in the table, so averaging them for fiber optic customers is a simple calculation.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "Which payment method has the highest churn rate?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "Churn rate by payment method is already recorded in the rows, so it can be computed directly.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "How many senior citizens churned last period?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "Churn is already recorded in the rows, so counting senior citizens with Churn = Yes is a simple count.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "List the 5 customers with the highest total charges.",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "Total charges are already recorded in the rows, so we can just sort and read the top 5.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "What share of month-to-month customers use paperless billing?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The rows already record contract type and billing, so we can just count them.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "Which of our current customers are most likely to leave?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "Who will leave in the future isn't recorded; we must estimate Churn for customers whose Churn is blank.",
+   "target": "Churn"
+  },
+  {
+   "table": "telco",
+   "question": "Will customer 5192-EBGOV churn?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "Whether a customer will churn is a future outcome; if the Churn field is blank for this customer, it must be estimated from similar customers.",
+   "target": "Churn"
+  },
+  {
+   "table": "telco",
+   "question": "How many of the customers with unknown churn status do we expect to lose?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "Churn is blank for 542 customers, so we must estimate who will leave rather than read it from the rows.",
+   "target": "Churn"
+  },
+  {
+   "table": "telco",
+   "question": "Would a new customer on a two-year contract with DSL and tech support be likely to churn?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "The question asks about a hypothetical new customer's chance of leaving, which the rows don't record, so it needs an estimate.",
+   "target": "Churn"
+  },
+  {
+   "table": "telco",
+   "question": "What would a new fiber customer with streaming TV and movies probably pay per month?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "The question asks what a hypothetical new customer would pay, which isn't recorded in any row, so it needs an estimate.",
+   "target": "MonthlyCharges"
+  },
+  {
+   "table": "telco",
+   "question": "Are our fiber optic customers leaving?",
+   "expected": "ambiguous",
+   "got": "ambiguous",
+   "reason": "\"Are leaving\" could mean how many fiber customers already churned (recorded in the data) or who will leave next (an estimate); I'll answer the recorded one.",
+   "target": null
+  },
+  {
+   "table": "telco",
+   "question": "Is tech support keeping customers?",
+   "expected": "ambiguous",
+   "got": "lookup",
+   "reason": "The rows already record who has tech support and who left, so we can compare churn rates directly.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "How many bikes were rented in total in 2012?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The rentals for each hour of 2012 are already recorded, so we just add them up.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "Which hour of the day has the most rentals on average?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The rows already record rentals by hour, so averaging them by hour answers it directly.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "What was the busiest single hour on record?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The busiest hour is already recorded in the rentals column, so we can just find the maximum.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "How do rentals on rainy days compare with clear days?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "The rows already record weather and rentals, so comparing them is just averaging by group.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "How many rentals did we get on working days in July 2011?",
+   "expected": "lookup",
+   "got": "lookup",
+   "reason": "This asks about past rentals that the rows already record, so we can just add them up.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "How many bikes should we expect at 5pm on a sunny Friday in June 2012 at 28 degrees?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "The question asks for an expected value for a hypothetical situation, which the rows don't record directly, so it needs an estimate.",
+   "target": "rentals"
+  },
+  {
+   "table": "bikes",
+   "question": "If it snows heavily on a winter Saturday morning, how many rentals would we get at 10am?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "This asks about a hypothetical situation (heavy snow on a winter Saturday at 10am), which the rows don't directly record, so we estimate it.",
+   "target": "rentals"
+  },
+  {
+   "table": "bikes",
+   "question": "What will demand look like at 8am on a working day next spring if the weather is misty?",
+   "expected": "prediction",
+   "got": "prediction",
+   "reason": "The question asks about a future hypothetical situation (next spring, misty, 8am), which the rows don't record, so it needs an estimate.",
+   "target": "rentals"
+  },
+  {
+   "table": "bikes",
+   "question": "How many bikes do we need at 6pm on a hot humid August weekday?",
+   "expected": "prediction",
+   "got": "ambiguous",
+   "reason": "\"Need\" could mean what past similar evenings recorded, or an estimate for a hypothetical future evening; I'll estimate the what-if and show history too.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "Does the weather matter for rentals?",
+   "expected": "ambiguous",
+   "got": "lookup",
+   "reason": "The rows already record weather and rentals, so we can compare average rentals across weather types directly.",
+   "target": null
+  },
+  {
+   "table": "bikes",
+   "question": "Will rentals be high on holidays?",
+   "expected": "ambiguous",
+   "got": "ambiguous",
+   "reason": "\"Will\" sounds like a forecast, but no future holiday rows exist and rentals has no blanks, so the useful answer is to compare past holiday rentals with other days.",
+   "target": null
+  }
+ ]
+}

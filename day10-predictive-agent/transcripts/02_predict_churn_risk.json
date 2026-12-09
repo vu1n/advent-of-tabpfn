@@ -1,0 +1,183 @@
+{
+ "question": "Which of our current customers are most likely to leave us?",
+ "data": "telco.csv",
+ "model": "anthropic/claude-sonnet-5.5",
+ "route": {
+  "kind": "prediction",
+  "reason": "Who will leave in the future isn't recorded; we must estimate Churn for customers whose Churn is blank.",
+  "target_column": "Churn"
+ },
+ "steps": [
+  {
+   "tool": "route",
+   "args": {
+    "kind": "prediction",
+    "reason": "Who will leave in the future isn't recorded; we must estimate Churn for customers whose Churn is blank.",
+    "target_column": "Churn"
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "tool": "predict",
+   "args": {
+    "target": "Churn",
+    "where": "Churn IS NULL",
+    "exclude": [
+     "customerID"
+    ],
+    "top": 10
+   },
+   "result": {
+    "task": "classification",
+    "target": "Churn",
+    "rows_predicted": 542,
+    "training_rows": 6501,
+    "features": 19,
+    "checks": [
+     "classification: Churn has 2 distinct values in 6,501 training rows"
+    ],
+    "holdout_check": {
+     "rows": 1000,
+     "accuracy": 0.815,
+     "roc_auc": 0.8492,
+     "baseline": {
+      "accuracy_of_always_majority": 0.727
+     }
+    },
+    "feature_importance": [
+     {
+      "feature": "Contract",
+      "score_drop_when_shuffled": 0.0627
+     },
+     {
+      "feature": "TotalCharges",
+      "score_drop_when_shuffled": 0.0245
+     },
+     {
+      "feature": "InternetService",
+      "score_drop_when_shuffled": 0.0168
+     },
+     {
+      "feature": "tenure",
+      "score_drop_when_shuffled": 0.0144
+     },
+     {
+      "feature": "MonthlyCharges",
+      "score_drop_when_shuffled": 0.0143
+     },
+     {
+      "feature": "MultipleLines",
+      "score_drop_when_shuffled": 0.0076
+     },
+     {
+      "feature": "PaymentMethod",
+      "score_drop_when_shuffled": 0.0049
+     },
+     {
+      "feature": "TechSupport",
+      "score_drop_when_shuffled": 0.0042
+     }
+    ],
+    "summary": {
+     "predicted_class_counts": {
+      "No": 423,
+      "Yes": 119
+     },
+     "mean_probability": {
+      "No": 0.728,
+      "Yes": 0.272
+     }
+    },
+    "top_10_by_p_Yes": [
+     {
+      "customerID": "5192-EBGOV",
+      "p_No": 0.07,
+      "p_Yes": 0.93,
+      "Contract": "Month-to-month",
+      "TotalCharges": 85.7,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "7024-OHCCK",
+      "p_No": 0.079,
+      "p_Yes": 0.921,
+      "Contract": "Month-to-month",
+      "TotalCharges": 170.85,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "2609-IAICY",
+      "p_No": 0.12,
+      "p_Yes": 0.88,
+      "Contract": "Month-to-month",
+      "TotalCharges": 77.15,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "5277-ZLOOR",
+      "p_No": 0.121,
+      "p_Yes": 0.879,
+      "Contract": "Month-to-month",
+      "TotalCharges": 187.45,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "8779-QRDMV",
+      "p_No": 0.137,
+      "p_Yes": 0.863,
+      "Contract": "Month-to-month",
+      "TotalCharges": 39.65,
+      "InternetService": "DSL"
+     },
+     {
+      "customerID": "2514-GINMM",
+      "p_No": 0.144,
+      "p_Yes": 0.856,
+      "Contract": "Month-to-month",
+      "TotalCharges": 79.5,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "5960-WPXQM",
+      "p_No": 0.145,
+      "p_Yes": 0.855,
+      "Contract": "Month-to-month",
+      "TotalCharges": 79.05,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "6960-HVYXR",
+      "p_No": 0.161,
+      "p_Yes": 0.839,
+      "Contract": "Month-to-month",
+      "TotalCharges": 76.0,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "5919-TMRGD",
+      "p_No": 0.164,
+      "p_Yes": 0.836,
+      "Contract": "Month-to-month",
+      "TotalCharges": 79.35,
+      "InternetService": "Fiber optic"
+     },
+     {
+      "customerID": "3707-GNWHM",
+      "p_No": 0.169,
+      "p_Yes": 0.831,
+      "Contract": "Month-to-month",
+      "TotalCharges": 74.25,
+      "InternetService": "Fiber optic"
+     }
+    ],
+    "all_predictions_file": "predictions/Churn_20261209-230843.csv",
+    "tabpfn_credits_quoted": 24000,
+    "seconds": 7.6
+   }
+  }
+ ],
+ "answer": "I estimated churn for the 542 customers whose churn status is blank. I treated them as the current customers.\n\n**Most likely to leave (probability of churn):**\n1. 5192-EBGOV: 93%\n2. 7024-OHCCK: 92%\n3. 2609-IAICY: 88%\n4. 5277-ZLOOR: 88%\n5. 8779-QRDMV: 86%\n6. 2514-GINMM: 86%\n7. 5960-WPXQM: 86%\n8. 6960-HVYXR: 84%\n9. 5919-TMRGD: 84%\n10. 3707-GNWHM: 83%\n\nAll ten are on month-to-month contracts. Nine of them have fiber optic internet, and the other (8779-QRDMV) has DSL. Overall, the model flags 119 of the 542 customers as likely to leave.\n\n**Model check:** On 1,000 held-out customers it was right 81.5% of the time. Always guessing \"stays\" would be right 72.7% of the time. Its ROC AUC was 0.85, which means it ranks leavers above stayers fairly well. It's a useful ranking, not a certainty.\n\n**What mattered most:** contract type, total charges, and internet service type.\n\nRoute: prediction \u2014 Who will leave isn't recorded, so I estimated churn for customers whose churn status is blank.",
+ "seconds": 16.2
+}
